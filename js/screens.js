@@ -1107,17 +1107,18 @@
      新的人体剪影底图 370×520，九宫格按腹部位置重新对齐。 */
   /* 九个部位按镜像人体模型摆放：患者右侧 = 图片右侧。 */
   const BODY_ZONES = [
-    { id: 'right_upper', n: 2, pt: [230, 269], label: { zh: '右上腹（你的右侧 · 肝、胆）', en: 'Right upper (your right · liver, gallbladder)' }, short: { zh: '右上腹', en: 'R upper' } },
-    { id: 'epigastric', n: 1, pt: [182, 269], label: { zh: '上腹正中 · 心窝（剑突下）', en: 'Upper middle · below the breastbone' }, short: { zh: '心窝', en: 'Upper mid' } },
-    { id: 'left_upper', n: 3, pt: [135, 269], label: { zh: '左上腹（你的左侧 · 胃）', en: 'Left upper (your left · stomach)' }, short: { zh: '左上腹', en: 'L upper' } },
-    { id: 'right_flank', n: 4, pt: [230, 330], label: { zh: '右侧腹（右腰侧）', en: 'Right flank' }, short: { zh: '右腰', en: 'R flank' } },
-    { id: 'periumbilical', n: 5, pt: [182, 330], label: { zh: '脐周（肚脐周围）', en: 'Around the navel' }, short: { zh: '脐周', en: 'Navel' } },
-    { id: 'left_flank', n: 6, pt: [135, 330], label: { zh: '左侧腹（左腰侧）', en: 'Left flank' }, short: { zh: '左腰', en: 'L flank' } },
-    { id: 'right_lower', n: 7, pt: [230, 390], label: { zh: '右下腹（阑尾附近）', en: 'Right lower (near the appendix)' }, short: { zh: '右下腹', en: 'R lower' } },
-    { id: 'lower', n: 8, pt: [182, 390], label: { zh: '下腹 / 小腹（耻骨上）', en: 'Lower belly (above the pubis)' }, short: { zh: '下腹', en: 'Lower' } },
-    { id: 'left_lower', n: 9, pt: [135, 390], label: { zh: '左下腹', en: 'Left lower belly' }, short: { zh: '左下腹', en: 'L lower' } }
+    { id: 'right_upper', n: 2, pt: [221, 265], label: { zh: '右上腹（你的右侧 · 肝、胆）', en: 'Right upper (your right · liver, gallbladder)' }, short: { zh: '右上腹', en: 'R upper' } },
+    { id: 'epigastric', n: 1, pt: [185, 262], label: { zh: '上腹正中 · 心窝（剑突下）', en: 'Upper middle · below the breastbone' }, short: { zh: '心窝', en: 'Upper mid' } },
+    { id: 'left_upper', n: 3, pt: [147, 264], label: { zh: '左上腹（你的左侧 · 胃）', en: 'Left upper (your left · stomach)' }, short: { zh: '左上腹', en: 'L upper' } },
+    { id: 'right_flank', n: 4, pt: [244, 299], label: { zh: '右侧腹（右腰侧）', en: 'Right flank' }, short: { zh: '右腰', en: 'R flank' } },
+    { id: 'periumbilical', n: 5, pt: [185, 315], label: { zh: '脐周（肚脐周围）', en: 'Around the navel' }, short: { zh: '脐周', en: 'Navel' } },
+    { id: 'left_flank', n: 6, pt: [126, 299], label: { zh: '左侧腹（左腰侧）', en: 'Left flank' }, short: { zh: '左腰', en: 'L flank' } },
+    { id: 'right_lower', n: 7, pt: [216, 343], label: { zh: '右下腹（阑尾附近）', en: 'Right lower (near the appendix)' }, short: { zh: '右下腹', en: 'R lower' } },
+    { id: 'lower', n: 8, pt: [185, 352], label: { zh: '下腹 / 小腹（耻骨上）', en: 'Lower belly (above the pubis)' }, short: { zh: '下腹', en: 'Lower' } },
+    { id: 'left_lower', n: 9, pt: [154, 343], label: { zh: '左下腹', en: 'Left lower belly' }, short: { zh: '左下腹', en: 'L lower' } },
+    { id: 'neck_shoulder', n: 10, pt: [185, 142], label: { zh: '肩颈（脖子与两侧肩膀）', en: 'Neck & shoulders' }, short: { zh: '肩颈', en: 'Neck/shoulder' } }
   ];
-  const DIFFUSE_LOCATION = { id: 'diffuse', n: 10, label: { zh: '整个肚子 / 说不清', en: 'Whole belly / not sure' }, short: { zh: '整个肚子', en: 'Whole belly' } };
+  const DIFFUSE_LOCATION = { id: 'diffuse', n: 11, label: { zh: '整个肚子 / 说不清', en: 'Whole belly / not sure' }, short: { zh: '整个肚子', en: 'Whole belly' } };
   const BODY_LOCATIONS = BODY_ZONES.map(function (z) {
     return { id: z.id, n: z.n, cx: z.pt[0], cy: z.pt[1], label: z.label, short: z.short };
   }).concat([{ id: DIFFUSE_LOCATION.id, n: DIFFUSE_LOCATION.n, label: DIFFUSE_LOCATION.label, short: DIFFUSE_LOCATION.short }]);
@@ -1195,33 +1196,21 @@
 
   function bodyMap() {
     const selected = WA.state.mild.answers.location;
-    const marks = BODY_ZONES.map(function (z) {
-      const cx = z.pt[0], cy = z.pt[1];
-      const on = selected === z.id;
-      return '<g class="bmark' + (on ? ' is-active' : '') + '" data-action="mild-loc" data-id="' + z.id + '" role="button" tabindex="0" aria-label="' + esc(tx(z.label)) + '" aria-pressed="' + on + '">' +
-        '<title>' + esc(tx(z.label)) + '</title>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="15"></circle>' +
-        '<text class="bz-n" x="' + cx + '" y="' + (cy + 4.2) + '">' + z.n + '</text>' +
-      '</g>';
-    }).join('');
 
     return '<div class="body-map-wrap">' +
-      '<div class="body-map" role="group" aria-label="' + esc(L('点击身体部位选择最不舒服的位置', 'Tap a body area to choose where it hurts most')) + '">' +
-        '<svg class="body-svg" viewBox="0 0 370 520">' +
-          '<image href="assets/body-map.webp" x="0" y="0" width="370" height="520" preserveAspectRatio="xMidYMid meet"></image>' +
-          '<g class="body-regions" aria-hidden="true">' +
-            '<path d="M158 240v180M206 240v180M114 300h140M114 360h140" fill="none" stroke="rgba(47,90,74,.24)" stroke-width="1"></path>' +
-          '</g>' +
-          marks +
-        '</svg>' +
+      '<div class="body-map body-map-3d" role="group" aria-label="' + esc(L('拖动旋转人体，点数字选择位置', 'Drag to rotate, tap a number to choose')) + '">' +
+        '<div class="body3d-slot" data-body3d>' +
+          '<p class="body3d-loading">' + L('正在加载 3D 人体…', 'Loading 3D body…') + '</p>' +
+        '</div>' +
+        '<div class="body3d-hintbar"><span>' + L('拖动可旋转', 'Drag to rotate') + '</span><span class="body3d-hintbar-sep">·</span><span>' + L('点数字选部位', 'Tap a number') + '</span></div>' +
       '</div>' +
       '<button type="button" class="body-diffuse' + (selected === 'diffuse' ? ' is-active' : '') + '" data-action="mild-loc" data-id="diffuse" aria-pressed="' + (selected === 'diffuse') + '">' +
-        '<span class="legend-num">10</span><span>' + tx(DIFFUSE_LOCATION.label) + '</span>' +
+        '<span class="legend-num">' + DIFFUSE_LOCATION.n + '</span><span>' + tx(DIFFUSE_LOCATION.label) + '</span>' +
       '</button>' +
-      '<div class="body-legend">' + BODY_LOCATIONS.slice(0, 9).map(function (z) {
+      '<div class="body-legend">' + BODY_LOCATIONS.slice(0, 10).map(function (z) {
         return '<button type="button" class="legend-row' + (selected === z.id ? ' is-active' : '') + '" data-action="mild-loc" data-id="' + z.id + '"><span class="legend-num">' + z.n + '</span><span>' + tx(z.label) + '</span></button>';
       }).join('') + '</div>' +
-      '<p class="body-hint">' + L('图为镜像视角，图片右侧对应你的右侧。不确定具体位置就选“整个肚子”；医生问诊时，能指出大概位置就够用了。', 'The figure is mirrored: the right side of the image is your right. If unsure, choose “whole belly”. Pointing to the general area is enough for a doctor.') + '</p>' +
+      '<p class="body-hint">' + L('正面视角：画面左侧对应你的右侧。不确定具体位置就选“整个肚子”；医生问诊时，能指出大概位置就够用了。肩颈痛多与姿势、颈椎有关；若同时有右上腹痛和右肩酸，要想到胆囊。', 'Front view: the left of the screen is your right. If unsure, choose “whole belly”. Pointing to the general area is enough for a doctor. Neck and shoulder pain is usually postural or cervical; if it comes with right upper abdominal pain and a sore right shoulder, think gallbladder.') + '</p>' +
     '</div>';
   }
 

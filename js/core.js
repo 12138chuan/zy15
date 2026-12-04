@@ -1244,6 +1244,9 @@
       if (WA.state.screen === 'mild') WA.state.mild.step = Math.max(0, Math.min(5, Number(step) || 0));
       if (WA.state.screen === 'moderate') WA.state.moderate.step = Math.max(0, Math.min(2, Number(step) || 0));
     }
+    // v5.2：?loc=epigastric 预选人体部位，方便截"选中态"的图
+    const demoLoc = q.get('loc');
+    if (demoLoc && WA.state.mild && WA.state.mild.answers) WA.state.mild.answers.location = demoLoc;
     if (q.get('pregnant') === '1') WA.state.profile.pregnant = 'yes';
     if (q.get('bigtext') === '1') WA.state.settings.bigText = true;
     if (q.get('resultbig') === '1' || q.get('bigtext') === '1') WA.state.settings.bigText = true;

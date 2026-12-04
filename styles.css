@@ -2175,3 +2175,24 @@ body.big-text .version-line { font-size: 13.5px; }
   .body-legend { grid-template-columns: 1fr; }
   .legend-row { font-size: 10.5px; }
 }
+/* v5.4 - 可旋转 3D 人体（model-viewer） */
+.body-map.body-map-3d { width: min(100%, 400px); aspect-ratio: auto; }
+.body3d-slot { position: relative; width: 100%; aspect-ratio: 1 / 1.18; background: url("assets/body-map-3d.png") center / contain no-repeat; }
+.body3d-slot.is-ready { background-image: none; }
+.body3d-loading { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 11px; color: var(--muted); }
+model-viewer.body3d-canvas { width: 100%; height: 100%; display: block; background: transparent; --poster-color: transparent; }
+.body3d-slot.is-ready .body3d-loading { display: none; }
+.body3d-slot.is-fallback model-viewer { display: none; }
+.body3d-slot.is-fallback .body3d-loading { display: none; }
+.body3d-hotspot {
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+  background: #1F3A32; color: #FAF6EF; font: 700 11px/26px system-ui, sans-serif;
+  text-align: center; cursor: pointer; box-shadow: 0 2px 7px rgba(31, 58, 50, .32);
+  transition: background .15s ease, transform .15s ease;
+}
+.body3d-hotspot:hover, .body3d-hotspot:focus-visible { transform: scale(1.08); }
+.body3d-hotspot.is-active { background: #C4634F; }
+.body3d-hintbar { display: flex; justify-content: center; gap: 6px; margin-top: 2px; font-size: 10px; color: var(--muted-light); letter-spacing: .04em; }
+.body3d-hintbar-sep { opacity: .5; }
+body.dark .body3d-hotspot { background: #2a332c; box-shadow: 0 2px 7px rgba(0, 0, 0, .4); }
+body.dark .body3d-hotspot.is-active { background: #C4634F; }

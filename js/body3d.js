@@ -10,19 +10,19 @@
   'use strict';
   var WA = window.WA;
 
-  /* 热点坐标取自 blender 投影（glTF 坐标系，Y 向上）。
-     正面 = +Z，所以初始机位不用旋转。 */
+  /* 热点坐标 = 每个片区中心在体表上的命中点（blender 射线打出来的），
+     glTF 坐标系 Y 向上；正面 = +Z，所以初始机位不用旋转。 */
   var HOTSPOTS = [
     { id: 'neck_shoulder', n: 10, pos: '0.0000 0.6400 0.0880', label: '肩颈（脖子与两侧肩膀）' },
-    { id: 'right_upper', n: 2, pos: '-0.0700 0.4000 0.1036', label: '右上腹（你的右侧 · 肝、胆）' },
-    { id: 'epigastric', n: 1, pos: '0.0000 0.4050 0.1140', label: '上腹正中 · 心窝（剑突下）' },
-    { id: 'left_upper', n: 3, pos: '0.0750 0.4020 0.1024', label: '左上腹（你的左侧 · 胃）' },
-    { id: 'right_flank', n: 4, pos: '-0.1180 0.3300 0.0636', label: '右侧腹（右腰侧）' },
-    { id: 'periumbilical', n: 5, pos: '0.0000 0.3020 0.0991', label: '脐周（肚脐周围）' },
-    { id: 'left_flank', n: 6, pos: '0.1180 0.3300 0.0636', label: '左侧腹（左腰侧）' },
-    { id: 'right_lower', n: 7, pos: '-0.0620 0.2450 0.0886', label: '右下腹（阑尾附近）' },
-    { id: 'lower', n: 8, pos: '0.0000 0.2280 0.0992', label: '下腹 / 小腹（耻骨上）' },
-    { id: 'left_lower', n: 9, pos: '0.0620 0.2450 0.0886', label: '左下腹' }
+    { id: 'right_upper', n: 2, pos: '-0.1052 0.3986 0.1065', label: '右上腹（你的右侧 · 肝、胆）' },
+    { id: 'epigastric', n: 1, pos: '0.0000 0.3988 0.1229', label: '上腹正中 · 心窝（剑突下）' },
+    { id: 'left_upper', n: 3, pos: '0.1051 0.3987 0.1066', label: '左上腹（你的左侧 · 胃）' },
+    { id: 'right_flank', n: 4, pos: '-0.1065 0.3048 0.0890', label: '右侧腹（右腰侧）' },
+    { id: 'periumbilical', n: 5, pos: '0.0000 0.3047 0.1093', label: '脐周（肚脐周围）' },
+    { id: 'left_flank', n: 6, pos: '0.1065 0.3046 0.0890', label: '左侧腹（左腰侧）' },
+    { id: 'right_lower', n: 7, pos: '-0.1062 0.2193 0.0915', label: '右下腹（阑尾附近）' },
+    { id: 'lower', n: 8, pos: '0.0000 0.2189 0.1100', label: '下腹 / 小腹（耻骨上）' },
+    { id: 'left_lower', n: 9, pos: '0.1062 0.2193 0.0915', label: '左下腹' }
   ];
 
   var libPromise = null;
@@ -71,7 +71,6 @@
     } catch (e) { /* 老浏览器没有 URLSearchParams，忽略 */ }
     mv.setAttribute('min-field-of-view', '18deg');
     mv.setAttribute('max-field-of-view', '45deg');
-    mv.setAttribute('disable-zoom', '');
     mv.setAttribute('alt', '人体上半身 3D，可拖动旋转；可见胃、肝、胆囊、胰腺、脾与肠道');
     mv.className = 'body3d-canvas';
 
